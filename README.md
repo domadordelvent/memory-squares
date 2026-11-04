@@ -2,6 +2,8 @@
 
 A minimalist memory game built with Godot 4. Watch four colored squares light up, then repeat the sequence in order. Build your score as the sequences grow longer, and compete for a place on the local Top 3 leaderboard.
 
+![Memory Squares game interface](screenshots/memory-squares.png)
+
 ## Features
 
 - Four colored squares in a clean 2×2 layout, designed for a 640×640 window.
