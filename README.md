@@ -11,6 +11,10 @@ A minimalist memory game built with Godot 4. Watch four colored squares light up
 - Distinct square tones and short success/error sounds generated in code, with a Mute/Unmute control.
 - A persistent local Top 3 leaderboard with player names.
 
+## Video Demonstration
+
+Watch the game in action: [Memory Squares video demonstration on YouTube](https://youtu.be/lBQqipJRSt0).
+
 ## Requirements
 
 - **Godot 4.7 or newer**, standard edition. The project has been tested with Godot 4.7.2.
