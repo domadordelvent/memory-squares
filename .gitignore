@@ -1,0 +1,30 @@
+# Godot 4 generated imports, editor state, and shader caches
+.godot/
+
+# Generated Android build templates
+/android/
+
+# Exported builds and export credentials
+/build/
+/builds/
+/exports/
+export_credentials.cfg
+*.pck
+
+# Local environment files and editor settings
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Temporary files and operating system metadata
+*.tmp
+*.temp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep Godot resource identifiers (*.uid) and import settings (*.import).

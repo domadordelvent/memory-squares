@@ -1,0 +1,249 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://memory_game.gd" id="1"]
+
+[node name="MemoryGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.12, 0.17, 0.21, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Memory Squares"
+horizontal_alignment = 1
+
+[node name="Instructions" type="Label" parent="Center/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.73, 0.80, 1)
+theme_override_font_sizes/font_size = 14
+text = "Watch the squares light up, then repeat the order."
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Center/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Score: 0   Round: 0   Sequence length: 2"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Center/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="Red" type="Button" parent="Center/Content/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Blue" type="Button" parent="Center/Content/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Yellow" type="Button" parent="Center/Content/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Green" type="Button" parent="Center/Content/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+focus_mode = 0
+
+[node name="Status" type="Label" parent="Center/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(470, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Center/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="StartRound" type="Button" parent="Center/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(156, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Start Round"
+
+[node name="RestartGame" type="Button" parent="Center/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(156, 40)
+layout_mode = 2
+text = "Restart Game"
+
+[node name="HighScoresPanel" type="PanelContainer" parent="Center/Content"]
+layout_mode = 2
+
+[node name="Padding" type="MarginContainer" parent="Center/Content/HighScoresPanel"]
+layout_mode = 2
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+
+[node name="Leaderboard" type="VBoxContainer" parent="Center/Content/HighScoresPanel/Padding"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HighScores" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.61, 0.71, 0.79, 1)
+text = "TOP 3 HIGH SCORES"
+
+[node name="Rows" type="GridContainer" parent="Center/Content/HighScoresPanel/Padding/Leaderboard"]
+layout_mode = 2
+columns = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 3
+
+[node name="Rank0" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+custom_minimum_size = Vector2(20, 0)
+theme_override_colors/font_color = Color(0.61, 0.71, 0.79, 1)
+text = "1"
+
+[node name="Name0" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+text = "—"
+
+[node name="Points0" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+custom_minimum_size = Vector2(68, 0)
+horizontal_alignment = 2
+text = "—"
+
+[node name="Rank1" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+custom_minimum_size = Vector2(20, 0)
+theme_override_colors/font_color = Color(0.61, 0.71, 0.79, 1)
+text = "2"
+
+[node name="Name1" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+text = "—"
+
+[node name="Points1" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+custom_minimum_size = Vector2(68, 0)
+horizontal_alignment = 2
+text = "—"
+
+[node name="Rank2" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+custom_minimum_size = Vector2(20, 0)
+theme_override_colors/font_color = Color(0.61, 0.71, 0.79, 1)
+text = "3"
+
+[node name="Name2" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+size_flags_horizontal = 3
+text_overrun_behavior = 3
+text = "—"
+
+[node name="Points2" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+custom_minimum_size = Vector2(68, 0)
+horizontal_alignment = 2
+text = "—"
+
+[node name="NameDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "New High Score"
+size = Vector2i(460, 160)
+ok_button_text = "Save Score"
+cancel_button_text = "Skip"
+
+[node name="Fields" type="VBoxContainer" parent="NameDialog"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -52.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 12
+
+[node name="Message" type="Label" parent="NameDialog/Fields"]
+layout_mode = 2
+text = "Congratulations! New high score! Enter your name."
+
+[node name="PlayerName" type="LineEdit" parent="NameDialog/Fields"]
+unique_name_in_owner = true
+layout_mode = 2
+max_length = 24
+placeholder_text = "Your name"
+
+[node name="Mute" type="Button" parent="Center/Content/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(116, 40)
+layout_mode = 2
+text = "Mute"
+tooltip_text = "Mute or unmute game sounds"
+
+[node name="FeedbackFlash" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="SoundPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -14.0
