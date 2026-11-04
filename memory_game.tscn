@@ -35,21 +35,21 @@ theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Center/Content"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 23
 text = "Memory Squares"
 horizontal_alignment = 1
 
 [node name="Instructions" type="Label" parent="Center/Content"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.73, 0.80, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 11
 text = "Watch the squares light up, then repeat the order."
 horizontal_alignment = 1
 
 [node name="Stats" type="Label" parent="Center/Content"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 13
 text = "Score: 0   Round: 0   Sequence length: 2"
 horizontal_alignment = 1
 
@@ -88,7 +88,7 @@ focus_mode = 0
 unique_name_in_owner = true
 custom_minimum_size = Vector2(470, 30)
 layout_mode = 2
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 13
 horizontal_alignment = 1
 
 [node name="Actions" type="HBoxContainer" parent="Center/Content"]
@@ -126,7 +126,7 @@ theme_override_constants/separation = 6
 [node name="HighScores" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.61, 0.71, 0.79, 1)
 text = "TOP 3 HIGH SCORES"
 
@@ -138,63 +138,63 @@ theme_override_constants/v_separation = 3
 
 [node name="Rank0" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 11
 custom_minimum_size = Vector2(20, 0)
 theme_override_colors/font_color = Color(0.61, 0.71, 0.79, 1)
 text = "1"
 
 [node name="Name0" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 11
 size_flags_horizontal = 3
 text_overrun_behavior = 3
 text = "—"
 
 [node name="Points0" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 11
 custom_minimum_size = Vector2(68, 0)
 horizontal_alignment = 2
 text = "—"
 
 [node name="Rank1" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 11
 custom_minimum_size = Vector2(20, 0)
 theme_override_colors/font_color = Color(0.61, 0.71, 0.79, 1)
 text = "2"
 
 [node name="Name1" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 11
 size_flags_horizontal = 3
 text_overrun_behavior = 3
 text = "—"
 
 [node name="Points1" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 11
 custom_minimum_size = Vector2(68, 0)
 horizontal_alignment = 2
 text = "—"
 
 [node name="Rank2" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 11
 custom_minimum_size = Vector2(20, 0)
 theme_override_colors/font_color = Color(0.61, 0.71, 0.79, 1)
 text = "3"
 
 [node name="Name2" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 11
 size_flags_horizontal = 3
 text_overrun_behavior = 3
 text = "—"
 
 [node name="Points2" type="Label" parent="Center/Content/HighScoresPanel/Padding/Leaderboard/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 15
+theme_override_font_sizes/font_size = 11
 custom_minimum_size = Vector2(68, 0)
 horizontal_alignment = 2
 text = "—"

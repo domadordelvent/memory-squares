@@ -21,7 +21,7 @@ static func surface(fill: Color, border: Color, radius: int = 10) -> StyleBoxFla
 
 static func apply(game: Control) -> void:
 	var theme := Theme.new()
-	theme.default_font_size = 15
+	theme.default_font_size = 11
 	theme.set_constant("h_separation", "Button", 8)
 	theme.set_constant("icon_max_width", "Button", 18)
 	theme.set_color("font_color", "Label", Color("e4ebf3"))

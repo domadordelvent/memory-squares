@@ -47,6 +47,14 @@ godot --path .
 
 If your executable is named `godot4`, substitute that name in the commands.
 
+## Resizing the window
+
+The game starts at 640×640 and supports larger and smaller windows. Canvas-item stretching with fractional scaling keeps the board, text, icons, and feedback proportional; the centered interface accommodates wider and taller windows. There is no project-specific maximum window size. Native limits still depend on the operating system and display backend.
+
+When running inside Godot's embedded Game view, open the Game bar's window-size menu and select **Stretch to Fit**. The default **Fixed Size** preview keeps the embedded game at its configured 640×640 even when its surrounding editor window grows. This is an editor preview setting, separate from the game's native window. Alternatively, disable **Embed Game on Next Play**, or run `godot --path .`, to test the standalone window.
+
+The embedded preview preference is stored locally under `.godot/` and is not shared through Git. If the editor was already open when this setting was changed externally, reopen it or select **Stretch to Fit** in the current Game view.
+
 ## How to play
 
 1. Click **Start Round** to begin a new game.
@@ -98,6 +106,14 @@ godot --headless --path . --quit-after 120
 ```
 
 These commands check import and startup errors; they do not replace playing through sequences, sound controls, and leaderboard dialogs.
+
+To test resizing and interface bounds across small, large, wide, and tall windows:
+
+```sh
+godot --path . --script tests/window_resize.gd
+```
+
+The test opens a temporary game window, checks scaling and layout, and exits. It does not submit scores or modify the leaderboard.
 
 ## License
 
