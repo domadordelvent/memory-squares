@@ -3,6 +3,9 @@ extends Control
 ## Seconds counted down between rounds; zero skips the numbers.
 @export_range(0, 30, 1) var countdown_seconds: int = 3
 
+const Results = preload("res://session_results.gd")
+var results := Results.new("memory-squares")
+
 const Visuals = preload("res://memory_style.gd")
 
 const HIGH_SCORES_PATH := "user://high_scores.cfg"
@@ -42,6 +45,12 @@ var pending_action: String = ""
 var score_recorded: bool = false
 
 
+var cover := preload("res://presentation/panel.gd").new()
+
+const UI = preload("res://play/kit.gd")
+var dashboard: Control
+var sequence_bar: Control
+
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
 	name_dialog.confirmed.connect(_save_named_score)
@@ -54,11 +63,20 @@ func _ready() -> void:
 	mute_button.pressed.connect(_toggle_mute)
 	_load_high_scores()
 	Visuals.apply(self)
+	var content := $Center/Content
+	dashboard = UI.layer(content,58,0)
+	sequence_bar = UI.layer(content,34,1)
+	$Center/Content/Grid.draw.connect(_console)
+	status.add_theme_font_size_override("font_size",15)
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	for action in $Center/Content/Actions.get_children():
+		action.add_theme_font_size_override("font_size",14)
 	for index in range(squares.size()):
 		squares[index].pressed.connect(_on_square_pressed.bind(index))
 	start_round_button.pressed.connect(_on_start_pressed)
 	%RestartGame.pressed.connect(_restart_game)
 	_reset_game()
+	cover.setup(self, "Memory Squares", "Watch the squares light up. Select them in the same order.", ["Watch","Remember","Repeat"], _on_start_pressed, [], false, "Scores & sound")
 
 
 func _restart_game() -> void:
@@ -66,6 +84,9 @@ func _restart_game() -> void:
 
 
 func _reset_game() -> void:
+	_workspace(false)
+	UI.clear_feedback(status)
+	results.reset()
 	_clear_feedback()
 	score_recorded = false
 	score = 0
@@ -87,6 +108,7 @@ func _reset_game() -> void:
 
 
 func _update_stats() -> void:
+	UI.metrics(dashboard,[[UI.LOGO,"Round",round_number],[UI.SCORE,"Points",score],[UI.HIT,"Correct",results.correct],[UI.MISS,"Errors",results.incorrect]])
 	stats.text = "Score: %d   Round: %d   Sequence length: %d" % [score, round_number, sequence_length]
 
 
@@ -96,6 +118,10 @@ func _on_start_pressed() -> void:
 
 
 func _start_round() -> void:
+	cover.close()
+	UI.clear_feedback(status)
+	_workspace(true)
+	UI.rail(sequence_bar,0,sequence_length,"Watch")
 	playback_id += 1
 	var current_playback := playback_id
 	round_number += 1
@@ -115,7 +141,10 @@ func _start_round() -> void:
 	await get_tree().create_timer(0.7).timeout
 	if current_playback != playback_id:
 		return
+	var position_in_sequence := 0
 	for index in sequence:
+		position_in_sequence += 1
+		UI.rail(sequence_bar,position_in_sequence,sequence_length,"Watch")
 		Visuals.light(squares[index], true)
 		_play_sound(square_sounds[index])
 		await get_tree().create_timer(0.65).timeout
@@ -127,6 +156,7 @@ func _start_round() -> void:
 			return
 	status.text = "Your turn! Repeat the %d squares in order." % sequence_length
 	_set_squares_enabled(true)
+	UI.rail(sequence_bar,0,sequence_length,"Repeat")
 	accepting_input = true
 
 
@@ -137,6 +167,7 @@ func _on_square_pressed(index: int) -> void:
 		_finish_round(false)
 		return
 	input_index += 1
+	UI.rail(sequence_bar,input_index,sequence_length,"Repeat")
 	if input_index == sequence.size():
 		_finish_round(true)
 	else:
@@ -144,6 +175,7 @@ func _on_square_pressed(index: int) -> void:
 
 
 func _finish_round(success: bool) -> void:
+	results.round_finished(success)
 	accepting_input = false
 	_set_squares_enabled(false)
 	if success:
@@ -158,6 +190,7 @@ func _finish_round(success: bool) -> void:
 	else:
 		streak = 0
 		status.text = "Incorrect! Try another round."
+	UI.feedback(status,success)
 	_show_result_feedback(success)
 	_update_stats()
 	_countdown_to_next_round()
@@ -169,6 +202,7 @@ func _countdown_to_next_round() -> void:
 	await get_tree().create_timer(0.8).timeout
 	if current_playback != playback_id:
 		return
+	UI.clear_feedback(status)
 	for remaining in range(countdown_seconds, 0, -1):
 		status.text = str(remaining)
 		await get_tree().create_timer(1.0).timeout
@@ -201,6 +235,7 @@ func _end_game(action: String) -> void:
 			pending_action = action
 		return
 	pending_action = action
+	results.finish_memory(score, {"round_number": round_number, "sequence_length": sequence_length, "streak": streak})
 	_clear_feedback()
 	# Stop playback/countdowns while the completed game's name is entered.
 	playback_id += 1
@@ -246,7 +281,9 @@ func _complete_end_game() -> void:
 	if action == "quit":
 		get_tree().quit()
 	else:
+		cover.summary(results.correct,results.incorrect,score)
 		_reset_game()
+		cover.launch.grab_focus()
 
 
 func _sort_high_scores() -> void:
@@ -338,3 +375,26 @@ func _clear_feedback() -> void:
 		feedback_tween.kill()
 	feedback_flash.modulate.a = 0.0
 	sound_player.stop()
+
+
+func _workspace(active: bool):
+	for node in [$Center/Content/Instructions,stats,start_round_button,$Center/Content/HighScoresPanel]:
+		node.visible = not active
+	$Center/Content/Title.visible = not active
+	dashboard.visible = active
+	sequence_bar.visible = active
+	$Center/Content/Actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	$Center/Content.add_theme_constant_override("separation",19 if active else 8)
+	$Center/Content/Grid.queue_redraw()
+
+func _console():
+	if not dashboard.visible: return
+	var grid: GridContainer = $Center/Content/Grid
+	grid.draw_style_box(UI.box(Color("1d3445"),UI.LINE,28,8),Rect2(Vector2.ZERO,grid.size).grow(13))
+	var mid := grid.size/2
+	for side in [-1,1]:
+		var x: float = mid.x + side*(mid.x+41)
+		grid.draw_line(Vector2(x,40),Vector2(x,grid.size.y-40),UI.LINE,1)
+		for y in [-1,1]:
+			grid.draw_circle(Vector2(x,mid.y+y*110),4,UI.LINE)
+	grid.draw_circle(mid,4,UI.MUTED)

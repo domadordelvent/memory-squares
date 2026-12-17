@@ -1,8 +1,31 @@
 # Memory Squares
 
-A minimalist memory game built with Godot 4. Watch four colored squares light up, then repeat the sequence in order. Build your score as the sequences grow longer, and compete for a place on the local Top 3 leaderboard.
+**v1.0.0 · Godot 4.7.2 · GDScript · MIT**
 
-![Memory Squares game interface](screenshots/memory-squares.png)
+Watch the illuminated squares and reproduce their order. The board distinguishes observation from recall and tracks the current sequence length.
+
+| Start screen | Exercise |
+| --- | --- |
+| ![Memory Squares start screen](screenshots/cover.png) | ![Memory Squares exercise](screenshots/exercise.png) |
+
+This exercise is part of a modular cognitive training platform. It runs independently and integrates with [Cognitive Games for Odoo 18](https://github.com/domadordelvent/odoo-cognitive-games). It is not a clinical diagnostic instrument. No claim of clinical efficacy is made.
+
+## Quick start
+
+Import `project.godot` in Godot 4.7.2 and press **F5**. For a fresh checkout from a terminal, run the following commands in the repository root.
+
+```sh
+godot --headless --editor --import
+godot --path .
+```
+
+## Odoo integration
+
+Open **Cognitive Games → Play** in [18.0.8.0.0](https://github.com/domadordelvent/odoo-cognitive-games/releases/tag/18.0.8.0.0). The bundled Web export queues completed sessions for the signed-in user. **Results** retains the original JSON and **Statistics** supports longitudinal review. Retries reuse the session ID to prevent duplicates.
+
+![Memory Squares running in Odoo](screenshots/odoo.png)
+
+Desktop sessions are written to `user://cognitive-results/memory-squares/`. Set `COGNITIVE_RESULTS_DIR` to change the parent directory.
 
 ## Features
 
@@ -12,10 +35,6 @@ A minimalist memory game built with Godot 4. Watch four colored squares light up
 - Smooth square lighting, subtle green/red result flashes, and clear feedback messages.
 - Distinct square tones and short success/error sounds generated in code, with a Mute/Unmute control.
 - A persistent local Top 3 leaderboard with player names.
-
-## Video Demonstration
-
-Watch the game in action: [Memory Squares video demonstration on YouTube](https://youtu.be/lBQqipJRSt0).
 
 ## Requirements
 
@@ -78,19 +97,6 @@ Scores are stored locally in Godot's `user://high_scores.cfg`, outside the sourc
 
 Select the root **MemoryGame** node in `memory_game.tscn` and adjust **Countdown Seconds** in the Inspector. The default is `3`; the supported range is `0–30`. A value of `0` skips the numbers while retaining the brief result and “Go!” messages.
 
-## Project structure
-
-| Path | Purpose |
-| --- | --- |
-| `project.godot` | Project settings and main scene configuration |
-| `memory_game.tscn` | Game interface, dialogs, and audio player |
-| `memory_game.gd` | Gameplay, scoring, leaderboard persistence, and generated sounds |
-| `memory_style.gd` | Shared theme, icons, square styling, and lighting transitions |
-| `icons/` | Minimalist SVG button icons and import settings |
-| `icon.svg` | Godot project icon |
-
-Godot regenerates the ignored `.godot/` directory when importing the project. Keep `.gd.uid` and `.svg.import` files in version control: they preserve resource identifiers and import settings.
-
 ## Project validation
 
 Import and check the project without opening a graphical editor:
@@ -115,22 +121,6 @@ godot --path . --script tests/window_resize.gd
 
 The test opens a temporary game window, checks scaling and layout, and exits. It does not submit scores or modify the leaderboard.
 
-## Odoo Integration
-
-Play inside [Cognitive Games for Odoo 18 Community](https://github.com/domadordelvent/odoo-cognitive-games) from **Cognitive Games → Play**. Completed sessions sync to the signed-in account and appear in **Results** and **Statistics**.
-
-![Game running inside Cognitive Games Play](screenshots/odoo/play.png)
-
-*Play shows the original game running inside Odoo 18 Community.*
-
-![Odoo Results showing fictional game sessions](screenshots/odoo/results.png)
-
-*Results lists fictional sessions and the metrics recorded by the game.*
-
-![Odoo Statistics showing score and average accuracy over time](screenshots/odoo/statistics.png)
-
-*Statistics shows the native charts for score and average accuracy side by side.*
-
 ## License
 
-Released under the [MIT License](LICENSE). Copyright © 2026 Jordi Prim.
+The game is released under the [MIT License](LICENSE). DejaVu Sans retains its [font license](presentation/LICENSE.txt). See the [Godot license and third-party notices](https://godotengine.org/license/).
